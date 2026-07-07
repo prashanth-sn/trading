@@ -38,7 +38,6 @@ def rsi(series, period=14):
 def macd(series):
 
     ema12 = ema(series, 12)
-
     ema26 = ema(series, 26)
 
     macd_line = ema12 - ema26
@@ -58,18 +57,59 @@ def atr(df, period=14):
 
     high_low = df["high"] - df["low"]
 
-    high_close = np.abs(df["high"] - df["close"].shift())
+    high_close = abs(df["high"] - df["close"].shift())
 
-    low_close = np.abs(df["low"] - df["close"].shift())
+    low_close = abs(df["low"] - df["close"].shift())
 
-    ranges = pd.concat(
+    tr = pd.concat(
         [high_low, high_close, low_close],
         axis=1
+    ).max(axis=1)
+
+    return tr.rolling(period).mean()
+
+
+# ===============================
+# ADX (Simplified)
+# ===============================
+
+def adx(df, period=14):
+
+    atr_value = atr(df, period)
+
+    up_move = df["high"].diff()
+
+    down_move = -df["low"].diff()
+
+    plus_dm = np.where(
+        (up_move > down_move) & (up_move > 0),
+        up_move,
+        0
     )
 
-    true_range = ranges.max(axis=1)
+    minus_dm = np.where(
+        (down_move > up_move) & (down_move > 0),
+        down_move,
+        0
+    )
 
-    return true_range.rolling(period).mean()
+    plus_di = (
+        pd.Series(plus_dm).rolling(period).mean()
+        / atr_value
+    ) * 100
+
+    minus_di = (
+        pd.Series(minus_dm).rolling(period).mean()
+        / atr_value
+    ) * 100
+
+    dx = (
+        abs(plus_di - minus_di)
+        /
+        (plus_di + minus_di)
+    ) * 100
+
+    return dx.rolling(period).mean()
 
 
 # ===============================
@@ -90,7 +130,7 @@ def bollinger(series, period=20):
 
 
 # ===============================
-# Calculate Everything
+# Calculate Indicators
 # ===============================
 
 def calculate_indicators(df):
@@ -112,6 +152,8 @@ def calculate_indicators(df):
     df["MACD_HIST"] = hist
 
     df["ATR"] = atr(df)
+
+    df["ADX"] = adx(df)
 
     upper, middle, lower = bollinger(df["close"])
 

@@ -255,3 +255,4 @@ while True:
         send_error(str(e))
 
         time.sleep(30)
+        print(f"ADX    : {latest['ADX']:.2f}")

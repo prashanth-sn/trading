@@ -32,6 +32,19 @@ def generate_signal(df):
     avg_volume = df["volume"].rolling(20).mean().iloc[-1]
 
     atr = latest["ATR"]
+    adx = latest["ADX"]
+
+    # ---------------------------------
+    # ADX (15 points)
+    # ---------------------------------
+
+    if adx >= 25:
+        score += 15
+        reasons.append("Strong trend (ADX)")
+
+    elif adx < 20:
+        score -= 10
+        reasons.append("Weak trend (ADX)")
 
     # ---------------------------------
     # Trend (30 points)

@@ -530,3 +530,34 @@ st.divider()
 st.caption("AI Crypto Trading Bot V2")
 
 st.caption("Dashboard refreshes automatically every 5 seconds.")
+import plotly.express as px
+
+summary = trade_summary(trades)
+
+pie = px.pie(
+
+    values=[
+
+        summary["wins"],
+
+        summary["losses"]
+
+    ],
+
+    names=[
+
+        "Wins",
+
+        "Losses"
+
+    ],
+
+    title="Trade Distribution"
+
+)
+
+st.plotly_chart(
+    pie,
+    use_container_width=True,
+    key="trade_distribution_pie"
+)
