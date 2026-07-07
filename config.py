@@ -12,6 +12,8 @@ load_dotenv()
 # ===============================
 # BINANCE
 # ===============================
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 BINANCE_API_KEY = os.getenv("BINANCE_API_KEY", "")
 
@@ -73,6 +75,8 @@ LOG_FOLDER = "logs"
 # TELEGRAM
 # ===============================
 
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
+
