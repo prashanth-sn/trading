@@ -1,0 +1,11 @@
+ccxt
+pandas
+numpy
+streamlit
+streamlit-autorefresh
+plotly
+python-dotenv
+requests
+anthropic
+openai
+matplotlib
